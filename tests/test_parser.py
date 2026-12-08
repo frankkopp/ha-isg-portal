@@ -363,3 +363,9 @@ def test_page_types_do_not_mix() -> None:
 def test_mac() -> None:
     assert parser.parse_mac(page("5,0")) == "00:00:5e:00:53:01"
     assert parser.parse_mac(page("2,0")) is None
+
+
+def test_brand() -> None:
+    assert parser.parse_brand(page("2,1")) == "Tecalor"
+    assert parser.parse_brand("<p>&copy; STIEBEL ELTRON 2026</p>") == "Stiebel Eltron"
+    assert parser.parse_brand("<p>nothing</p>") is None

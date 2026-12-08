@@ -37,6 +37,7 @@ __all__ = [
     "Setting",
     "SettingsPage",
     "is_login_page",
+    "parse_brand",
     "parse_decimal",
     "parse_info_page",
     "parse_mac",
@@ -380,6 +381,18 @@ def parse_settings_page(html: str) -> SettingsPage:
                 key=key, title=title, kind="info", raw=_text(info_m.group(1)), unit=unit or None
             )
     return SettingsPage(settings)
+
+
+# --------------------------------------------------------------------------- branding
+
+_BRAND_RE = re.compile(r"&copy;\s*(TECALOR|STIEBEL ELTRON)", re.IGNORECASE)
+_BRANDS = {"TECALOR": "Tecalor", "STIEBEL ELTRON": "Stiebel Eltron"}
+
+
+def parse_brand(html: str) -> str | None:
+    """Brand of the portal from its footer ("Tecalor" or "Stiebel Eltron"), if found."""
+    m = _BRAND_RE.search(html)
+    return _BRANDS[m.group(1).upper()] if m else None
 
 
 # --------------------------------------------------------------------------- network page
