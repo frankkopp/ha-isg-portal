@@ -1,0 +1,2 @@
+# Keep captured ISG pages byte-exact (parser tests depend on them)
+tests/fixtures/*.html -text

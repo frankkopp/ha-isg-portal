@@ -1,0 +1,725 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+<head>
+	<title>TECALOR Reglersteuerung</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<meta name="content-language" content="de" />
+	<meta name="robots" content="noindex,nofollow" />
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+  
+  <link rel="shortcut icon" href="./pics/tec_brlogo.ico">
+  <!-- does not exist link rel="stylesheet" href="./css/netzwerk.css" type="text/css" media="all" /-->
+  <link rel="stylesheet" type="text/css" href="./css/slider/tec_slider.css" />	
+	<!-- Blueprint CSS framework -->
+	<link rel="stylesheet" href="./css/blueprint/screen.css" type="text/css" media="screen, projection" />
+	<link rel="stylesheet" href="./css/blueprint/print.css" type="text/css" media="print" />	
+	<!--[if lt IE 8]><link rel="stylesheet" href="./css/blueprint/ie.css" type="text/css" media="screen, projection" /><![endif]-->
+	
+	<link rel="stylesheet" href="./css/layout.css" type="text/css" media="all" />
+  <link rel="stylesheet" href="./css/layout_tec.css" type="text/css" media="all" />	
+	<link rel="stylesheet" href="./css/sifr.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="./css/thickbox.css" type="text/css" media="all" />
+	
+	<link rel="stylesheet" type="text/css" href="./css/jquery.jqplot.min.css" />
+	
+	  
+  	
+	<script type="text/javascript" src="./js/jquery.min.js"></script>
+	<script type="text/javascript" src="./js/thickbox.js"></script>
+	<script type="text/javascript" src="./js/sifr.js"></script>
+	<script type="text/javascript" src="./js/sifr_sw.js"></script>
+	<script type="text/javascript" src="./js/scripts.js"></script>
+  <script type="text/javascript" src="./js/json2.js"></script>
+  <script type="text/javascript" src="./js/plugins/jquery-ui-1.8.6.custom.min.js"></script>
+    <script type="text/javascript" src="./js/setDNS1.js"></script>
+
+	<!-- [if IE] -->
+	<script language="javascript" type="text/javascript" src="./js/excanvas.min.js"></script>
+	<!-- [endif] -->
+
+	<!-- for dateAxisRenderer.js -->
+	<script language="javascript" type="text/javascript" src="./js/plugins/Date.min.js"></script>
+	<!-- BEGIN: load jqplot -->
+	<script language="javascript" type="text/javascript" src="./js/jquery.jqplot.min.js"></script>
+	<script language="javascript" type="text/javascript" src="./js/plugins/jqplot.dateAxisRenderer.js"></script>
+	<script language="javascript" type="text/javascript" src="./js/plugins/jqplot.barRenderer.js"></script>
+	<script language="javascript" type="text/javascript" src="./js/plugins/jqplot.categoryAxisRenderer.js"></script>
+	<!-- END: load jqplot -->
+
+
+<style>
+.spinner {
+   width: 56px;
+   height: 56px;
+   border-radius: 50%;
+   border: 9px solid;
+   border-color: #D0D0D0;
+   border-right-color: #000000;
+   animation: spinner-d3wgkg 1s infinite linear;
+  
+}
+
+@keyframes spinner-d3wgkg {
+   to {
+      transform: rotate(1turn);
+   }
+}
+</style>
+  
+  <!-- BEGIN: load slider -->
+	<script language="javascript" type="text/javascript" src="./js/plugins/slider/jquery.ui.core.js"></script>
+	<script language="javascript" type="text/javascript" src="./js/plugins/slider/jquery.ui.widget.js"></script>
+	<script language="javascript" type="text/javascript" src="./js/plugins/slider/jquery.ui.mouse.js"></script>
+	<script language="javascript" type="text/javascript" src="./js/plugins/slider/jquery.ui.slider.js"></script>
+	<!-- END: load slider -->
+  
+    
+  <!-- BEGIN: Uhrzeit -->
+  <script language="javascript" type="text/javascript">
+var timestampunterschied = 1796734279 * 1000 - new Date().getTime();
+</script>
+<script src="./js/uhrzeit.js" type="text/javascript" language="javascript"></script>
+  <!-- END:  Uhrzeit -->
+  
+</head>
+<body>
+<div class="sessionToken" id="sessionToken" style="display:none">0123456789abc</div><div id="header">
+	<div class="head curdef">
+		<div id="meta">
+			<div id="login">
+      				Sie sind angemeldet als: <strong>user</strong>
+        <form method="POST" name="logout" style="display:inline;margin-left:25px;">
+          <input type="submit" alt="Logout" name="logout" value="Logout" class="logoutbutton"/>
+        </form>
+      			</div>
+		</div>
+    <div class="eingestelle_sprache"><strong><a href="?s=5,3" style="color:white">DEUTSCH</a></strong></div>
+    <div id="Uhrzeit"></div>
+		<div class="title">
+      <a href="." onclick="return checkChanges(this);" title="zur Startseite">
+        <img src="./pics/tec_title.png" alt="Servicewelt" />
+		
+      </a>
+            <div style="position: relative; color: #97B765; font-weight: 900; margin: 18px 0px 0px 323px;"></div>
+          </div>
+		<div class="logo"><a href="." onclick="return checkChanges(this);" title="zur Startseite" class="home_link">&nbsp;</a></div>
+	</div>
+</div>
+
+
+<div class="container" id="page">
+  <div id="main" >
+  <div id="SpacerFirefox"></div>
+    <div id="nav">
+      <div class="clear"></div>
+            <div class="nav left defaultfirst">
+        <div class="l left">&nbsp;</div>
+        <div class="c left link1">
+          <a onclick="return checkChanges(this);" href="?s=0">START</a>
+        </div>
+        <div class="r left">&nbsp;</div>
+        <div class="clear"></div>
+              </div>
+            <div class="nav left default parent">
+        <div class="l left">&nbsp;</div>
+        <div class="c left link2">
+          <a >INFO</a>
+        </div>
+        <div class="r left">&nbsp;</div>
+        <div class="clear"></div>
+                <div class="second">
+          <ul class="second ">
+                        <li>
+			  <a onclick="return checkChanges(this);" href="?s=1,0">ANLAGE</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=1,1">WÄRMEPUMPE</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=1,2">LIZENZBESTIMMUNGEN</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=1,3">NUTZUNGS- UND DATENSCHUTZRICHTLINIE</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=1,4">BEDIENUNG UND INSTALLATION</a>
+    			    
+            </li>
+                    </ul>
+        </div>
+              </div>
+            <div class="nav left default parent">
+        <div class="l left">&nbsp;</div>
+        <div class="c left link3">
+          <a >DIAGNOSE</a>
+        </div>
+        <div class="r left">&nbsp;</div>
+        <div class="clear"></div>
+                <div class="second">
+          <ul class="second ">
+                        <li>
+			  <a onclick="return checkChanges(this);" href="?s=2,0">STATUS</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=2,1">INBETRIEBNAHME</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=2,2">FEHLERLISTE</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=2,3">FACHMANN</a>
+    			    
+            </li>
+                    </ul>
+        </div>
+              </div>
+            <div class="nav left default parent">
+        <div class="l left">&nbsp;</div>
+        <div class="c left link4">
+          <a >PROGRAMME</a>
+        </div>
+        <div class="r left">&nbsp;</div>
+        <div class="clear"></div>
+                <div class="second">
+          <ul class="second ">
+                        <li>
+			  <a onclick="return checkChanges(this);" href="?s=3,0">HEIZPROGRAMM</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=3,1">WARMWASSERPROGRAMM</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=3,2">LÜFTERPROGRAMM</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=3,3">PARTYPROGRAMM</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=3,4">FERIENPROGRAMM</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=3,6">GRUNDEINSTELLUNG</a>
+    			    
+            </li>
+                    </ul>
+        </div>
+              </div>
+            <div class="nav left default parent">
+        <div class="l left">&nbsp;</div>
+        <div class="c left link5">
+          <a >EINSTELLUNGEN</a>
+        </div>
+        <div class="r left">&nbsp;</div>
+        <div class="clear"></div>
+                <div class="second">
+          <ul class="second ">
+                        <li>
+			  <a onclick="return checkChanges(this);" href="?s=4,0">HEIZEN</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=4,1">WARMWASSER</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=4,2">LÜFTEN</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=4,3">SOLAR</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=4,4">ENERGIEMANAGEMENT</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=4,5">ZEIT/DATUM</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=4,6">INBETRIEBNAHME</a>
+    			    
+            </li>
+                    </ul>
+        </div>
+              </div>
+            <div class="nav left defaultlast parent">
+        <div class="l left">&nbsp;</div>
+        <div class="c left link6">
+          <a >Profil</a>
+        </div>
+        <div class="r left">&nbsp;</div>
+        <div class="clear"></div>
+                <div class="second">
+          <ul class="second last">
+                        <li>
+			  <a onclick="return checkChanges(this);" href="?s=5,0">Netzwerk</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=5,1">Sicherheit</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=5,2">Anlagenbild</a>
+    			    
+            </li>
+                      <li>
+			  <a onclick="return checkChanges(this);" href="?s=5,3">SPRACHE</a>
+    			    
+            </li>
+                    </ul>
+        </div>
+              </div>
+            <div class="clear"></div>
+    </div>
+        <div id="sub_nav" class="span-24"><div class="left main sifr span-9" style="width: 45%">WARMWASSER</div>
+<div class="span-15 last">
+  <div class="nav default right" style="padding-right: 24px;">
+    <a href="?s=4,1,0" onclick="return checkChanges(this);">
+      WW-TEMPERATUREN    </a>
+  </div>
+  <div class="nav active right">
+    <div class="l"></div>
+    <div class="c">
+      <a id="subnavactivename"></a>
+    </div>
+    <div class="r"></div>
+    <div class="clear"></div>
+  </div>
+  <script type="text/javascript">
+    $("#subnavactivename").html('GRUNDEINSTELLUNG');
+    $("#subsubnavicon").css( 'width', function(){ 
+      return parseInt( $("#subsubnav").css('width')); 
+    }).click(function(e){
+      $("#subsubnav").slideToggle('fast');
+      e.stopPropagation();
+    });
+    $("#subsubnav").click(function(e){
+      e.stopPropagation();
+    });
+    $('body').bind('click', function(e) {
+      $("#subsubnav").slideUp('fast');
+    });
+  </script>
+</div>
+<div class="clear"></div></div>
+        <form id="werte" action="#" onsubmit="saveValues(this);return false;"><div id="content">
+    <script type="text/javascript">
+  var valSettings = new Array();
+  var jsvalues = new Array();
+  var jsobj;
+</script>
+<div class="focusguard" id="focusguard-1" tabindex="0"></div>
+ <div class="calibration round span-24 last" id="calval60">
+  <div class="span-7 ialigned">
+    <h3 class="title">HYSTERESE</h3>
+  </div>
+  <div class="values span-7">
+    <div class="editors">
+      <a onmousedown="change('val60','+',2,10,'0.1',true);return false;" href="javascript://">
+        <img src="./pics/button_higher.png">
+      </a>
+      <a id="editorslower" onmousedown="change('val60','-',2,10,'0.1',true);return false;" href="javascript://" style="clear:left;">
+        <img src="./pics/button_lower.png">
+      </a>
+    </div> 
+    <input type="text" tabindex="1" value="" name="val60" id="val60" class="edit upndown firstElement" style="width:3.6em">
+	
+    <script language="javascript" type="text/javascript">
+      valSettings['val60'] = new Array();
+      valSettings['val60']['type'] = 'float';       valSettings['val60']['min'] = '2';
+      valSettings['val60']['max'] = '10';
+      
+            
+      jsvalues['60'] = new Array();
+      jsvalues['60']['id']='val60';
+      jsvalues['60']['val']='3,0';
+    </script>
+   </div>
+  <div class="values span-1 append-1 nowrap">K</div>
+  <div class="green round-right span-8 last">
+    <p>Gültige Werte: Eingabe zwischen<br />2 K und 10 K</p>
+  </div>
+  </div>  <div class="calibration round span-24 last" id="calval111">
+  <div class="span-7 ialigned">
+    <h3 class="title">ZEITSPERRE NE</h3>
+  </div>
+  <div class="values span-7">
+    <div class="editors">
+      <a onmousedown="change('val111','+',0,360,'1',true);return false;" href="javascript://">
+        <img src="./pics/button_higher.png">
+      </a>
+      <a id="editorslower" onmousedown="change('val111','-',0,360,'1',true);return false;" href="javascript://" style="clear:left;">
+        <img src="./pics/button_lower.png">
+      </a>
+    </div> 
+    <input type="text" tabindex="2" value="" name="val111" id="val111" class="edit upndown" style="width:3.6em">
+	
+    <script language="javascript" type="text/javascript">
+      valSettings['val111'] = new Array();
+      valSettings['val111']['type'] = 'int';       valSettings['val111']['min'] = '0';
+      valSettings['val111']['max'] = '360';
+      
+            
+      jsvalues['111'] = new Array();
+      jsvalues['111']['id']='val111';
+      jsvalues['111']['val']='60';
+    </script>
+   </div>
+  <div class="values span-1 append-1 nowrap">min</div>
+  <div class="green round-right span-8 last">
+    <p>Gültige Werte: Eingabe zwischen<br />0 min und 360 min</p>
+  </div>
+  </div>  <div class="calibration round span-24 last" id="calval112">
+  <div class="span-7 ialigned">
+    <h3 class="title">TEMP. FREIGABE NE</h3>
+  </div>
+  <div class="values span-7">
+    <div class="editors">
+      <a onmousedown="change('val112','+',-10,10,'0.5',true);return false;" href="javascript://">
+        <img src="./pics/button_higher.png">
+      </a>
+      <a id="editorslower" onmousedown="change('val112','-',-10,10,'0.5',true);return false;" href="javascript://" style="clear:left;">
+        <img src="./pics/button_lower.png">
+      </a>
+    </div> 
+    <input type="text" tabindex="3" value="" name="val112" id="val112" class="edit upndown" style="width:3.6em">
+	
+    <script language="javascript" type="text/javascript">
+      valSettings['val112'] = new Array();
+      valSettings['val112']['type'] = 'float';       valSettings['val112']['min'] = '-10';
+      valSettings['val112']['max'] = '10';
+      
+            
+      jsvalues['112'] = new Array();
+      jsvalues['112']['id']='val112';
+      jsvalues['112']['val']='-7,0';
+    </script>
+   </div>
+  <div class="values span-1 append-1 nowrap">°C</div>
+  <div class="green round-right span-8 last">
+    <p>Gültige Werte: Eingabe zwischen<br />-10 °C und 10 °C</p>
+  </div>
+  </div>  <div class="calibration round span-24 last" id="calval109">
+  <div class="span-7 ialigned">
+    <h3 class="title">INTERVALL ANTILEGIONELLEN</h3>
+  </div>
+  <div class="values span-7">
+    <div class="editors">
+      <a onmousedown="change('val109','+',1,30,'1',true);return false;" href="javascript://">
+        <img src="./pics/button_higher.png">
+      </a>
+      <a id="editorslower" onmousedown="change('val109','-',1,30,'1',true);return false;" href="javascript://" style="clear:left;">
+        <img src="./pics/button_lower.png">
+      </a>
+    </div> 
+    <input type="text" tabindex="4" value="" name="val109" id="val109" class="edit upndown" style="width:3.6em">
+	
+    <script language="javascript" type="text/javascript">
+      valSettings['val109'] = new Array();
+      valSettings['val109']['type'] = 'int';       valSettings['val109']['min'] = '1';
+      valSettings['val109']['max'] = '30';
+      
+            
+      jsvalues['109'] = new Array();
+      jsvalues['109']['id']='val109';
+      jsvalues['109']['val']='14';
+    </script>
+   </div>
+  <div class="values span-1 append-1 nowrap">d</div>
+  <div class="green round-right span-8 last">
+    <p>Gültige Werte: Eingabe zwischen<br />1 d und 30 d</p>
+  </div>
+  </div>  <div class="calibration round span-24 last" id="calval62">
+  <div class="span-7 ialigned">
+    <h3 class="title">MAX DAUER WW-ERZEUG.</h3>
+  </div>
+  <div class="values span-7">
+    <div class="editors">
+      <a onmousedown="change('val62','+',6,12,'1',true);return false;" href="javascript://">
+        <img src="./pics/button_higher.png">
+      </a>
+      <a id="editorslower" onmousedown="change('val62','-',6,12,'1',true);return false;" href="javascript://" style="clear:left;">
+        <img src="./pics/button_lower.png">
+      </a>
+    </div> 
+    <input type="text" tabindex="5" value="" name="val62" id="val62" class="edit upndown" style="width:3.6em">
+	
+    <script language="javascript" type="text/javascript">
+      valSettings['val62'] = new Array();
+      valSettings['val62']['type'] = 'int';       valSettings['val62']['min'] = '6';
+      valSettings['val62']['max'] = '12';
+      
+            
+      jsvalues['62'] = new Array();
+      jsvalues['62']['id']='val62';
+      jsvalues['62']['val']='6';
+    </script>
+   </div>
+  <div class="values span-1 append-1 nowrap">h</div>
+  <div class="green round-right span-8 last">
+    <p>Gültige Werte: Eingabe zwischen<br />6 h und 12 h</p>
+  </div>
+  </div>  <div class="calibration round span-24 last" id="calval110">
+  <div class="span-7 ialigned">
+    <h3 class="title">ANTILEGIONELLENTEMPERATUR</h3>
+  </div>
+  <div class="values span-7">
+    <div class="editors">
+      <a onmousedown="change('val110','+',10,65,'0.5',true);return false;" href="javascript://">
+        <img src="./pics/button_higher.png">
+      </a>
+      <a id="editorslower" onmousedown="change('val110','-',10,65,'0.5',true);return false;" href="javascript://" style="clear:left;">
+        <img src="./pics/button_lower.png">
+      </a>
+    </div> 
+    <input type="text" tabindex="6" value="" name="val110" id="val110" class="edit upndown" style="width:3.6em">
+	
+    <script language="javascript" type="text/javascript">
+      valSettings['val110'] = new Array();
+      valSettings['val110']['type'] = 'float';       valSettings['val110']['min'] = '10';
+      valSettings['val110']['max'] = '65';
+      
+            
+      jsvalues['110'] = new Array();
+      jsvalues['110']['id']='val110';
+      jsvalues['110']['val']='60,0';
+    </script>
+   </div>
+  <div class="values span-1 append-1 nowrap">°C</div>
+  <div class="green round-right span-8 last">
+    <p>Gültige Werte: Eingabe zwischen<br />10 °C und 65 °C</p>
+  </div>
+  </div>  <div class="calibration round span-24 last" id="calval113">
+  <div class="span-7 ialigned">
+    <h3 class="title">NE STUFE WW</h3>
+  </div>
+  <div class="values span-7">
+    <div class="editors">
+      <a onmousedown="change('val113','+',1,3,'1',true);return false;" href="javascript://">
+        <img src="./pics/button_higher.png">
+      </a>
+      <a id="editorslower" onmousedown="change('val113','-',1,3,'1',true);return false;" href="javascript://" style="clear:left;">
+        <img src="./pics/button_lower.png">
+      </a>
+    </div> 
+    <input type="text" tabindex="7" value="" name="val113" id="val113" class="edit upndown" style="width:3.6em">
+	
+    <script language="javascript" type="text/javascript">
+      valSettings['val113'] = new Array();
+      valSettings['val113']['type'] = 'int';       valSettings['val113']['min'] = '1';
+      valSettings['val113']['max'] = '3';
+      
+            
+      jsvalues['113'] = new Array();
+      jsvalues['113']['id']='val113';
+      jsvalues['113']['val']='1';
+    </script>
+   </div>
+  <div class="values span-1 append-1 nowrap"></div>
+  <div class="green round-right span-8 last">
+    <p>Gültige Werte: Eingabe zwischen<br />1  und 3 </p>
+  </div>
+  </div>  
+
+<div class="calibration round span-24 last" id="calval114">
+  <div class="span-7 ialigned">
+    <h3 class="title">WW PUFFERBETRIEB</h3>
+  </div>
+  <div class="values span-7">
+    <div class="dropdown" style="width:7.56em">	<!-- Chrome-Bug: div zu schmal, daher feste Breite. Sorgt ausserdem fuer Platz fuer Radio-Buttons in div.black -->
+      <input id="aval114" value="AUS" readonly="readonly" class="dropdown dropdown_wert" style="width:3.6em">
+      <img src="./pics/icon_edit_dropdown.png" class="dropdown">
+      <div class="black" style="padding-bottom:15px;padding-top:15px">
+                  <input id="radioval1140" type="radio" alt="AUS" name="val114" value="0" checked="checked">
+          <label for="radioval1140">AUS</label>
+          <br>
+                  <input id="radioval1141" type="radio" alt="EIN" name="val114" value="1">
+          <label for="radioval1141">EIN</label>
+          <br>
+              </div>
+    </div>
+    
+    <script language="javascript" type="text/javascript">
+    $(":input[name=val114]").click( function() {
+    if ($("input[name=val114]:checked").val()==$(this).val()) {
+      $("#val114").val($(this).val());
+      $("#aval114").val(this.alt);
+      valueChanged = true;
+      closeAllBoxes();
+    }});
+    </script>
+
+  </div>
+  <div class="values span-1 append-1"></div>
+  <div class="green round-right span-8 last">
+    <p>Optionale Auswahl</p>
+  </div>
+  </div>  <div class="calibration round span-24 last" id="calval115">
+  <div class="span-7 ialigned">
+    <h3 class="title">MAXIMALE VORLAUFTEMP</h3>
+  </div>
+  <div class="values span-7">
+    <div class="editors">
+      <a onmousedown="change('val115','+',10,75,'0.5',true);return false;" href="javascript://">
+        <img src="./pics/button_higher.png">
+      </a>
+      <a id="editorslower" onmousedown="change('val115','-',10,75,'0.5',true);return false;" href="javascript://" style="clear:left;">
+        <img src="./pics/button_lower.png">
+      </a>
+    </div> 
+    <input type="text" tabindex="8" value="" name="val115" id="val115" class="edit upndown lastElement" style="width:3.6em">
+	
+    <script language="javascript" type="text/javascript">
+      valSettings['val115'] = new Array();
+      valSettings['val115']['type'] = 'float';       valSettings['val115']['min'] = '10';
+      valSettings['val115']['max'] = '75';
+      
+            
+      jsvalues['115'] = new Array();
+      jsvalues['115']['id']='val115';
+      jsvalues['115']['val']='70,0';
+    </script>
+   </div>
+  <div class="values span-1 append-1 nowrap">°C</div>
+  <div class="green round-right span-8 last">
+    <p>Gültige Werte: Eingabe zwischen<br />10 °C und 75 °C</p>
+  </div>
+  </div>  
+
+<div class="calibration round span-24 last" id="calval116">
+  <div class="span-7 ialigned">
+    <h3 class="title">WW-ECO</h3>
+  </div>
+  <div class="values span-7">
+    <div class="dropdown" style="width:7.56em">	<!-- Chrome-Bug: div zu schmal, daher feste Breite. Sorgt ausserdem fuer Platz fuer Radio-Buttons in div.black -->
+      <input id="aval116" value="AUS" readonly="readonly" class="dropdown dropdown_wert" style="width:3.6em">
+      <img src="./pics/icon_edit_dropdown.png" class="dropdown">
+      <div class="black" style="padding-bottom:15px;padding-top:15px">
+                  <input id="radioval1160" type="radio" alt="AUS" name="val116" value="0" checked="checked">
+          <label for="radioval1160">AUS</label>
+          <br>
+                  <input id="radioval1161" type="radio" alt="EIN" name="val116" value="1">
+          <label for="radioval1161">EIN</label>
+          <br>
+              </div>
+    </div>
+    
+    <script language="javascript" type="text/javascript">
+    $(":input[name=val116]").click( function() {
+    if ($("input[name=val116]:checked").val()==$(this).val()) {
+      $("#val116").val($(this).val());
+      $("#aval116").val(this.alt);
+      valueChanged = true;
+      closeAllBoxes();
+    }});
+    </script>
+
+  </div>
+  <div class="values span-1 append-1"></div>
+  <div class="green round-right span-8 last">
+    <p>Optionale Auswahl</p>
+  </div>
+  </div> <div class="focusguard" id="focusguard-2" tabindex="9"></div>
+<div class="span-24 last">
+  <div class="span-4 right">
+    <div class="button left"  onclick="document.forms['werte'].onsubmit();"><div class="bg_r">&nbsp;</div><a>Speichern</a></div>  </div>
+</div>
+<div class="span-24 last"><p></p></div>
+
+<script type="text/javascript">
+$( document ).ready(function() {
+  $('#focusguard-1').focus( function() {
+	// "last" focus guard got focus: set focus to the first field
+	$('.lastElement').focus();
+	$('.lastElement').select();
+	
+  });
+
+  $('#focusguard-2').focus( function() {
+   // "first" focus guard got focus: set focus to the last field
+   $('.firstElement').focus();
+   $('.firstElement').select();
+  });
+}); 
+</script>
+
+    </div>  </form></div>
+</div>
+</div>
+</div>
+<div id="footer">
+	<!--[if IE]>
+	<style type="text/css">
+	#footer
+{
+		
+		height:260px;
+}
+	#versionsNummer
+	{
+		position:relative;
+		top:-33px;
+	}
+	</style>
+
+     	<![endif]-->
+	<div class="span-24 last footer_middle curdef">
+	
+		<div class="span-8 prepend-top" style="height:145px">
+						<div class="span-3">
+			
+				<img src="./pics/tec_footer_website.png" />
+			</div>
+			<div class="span-5 last">
+				<p>
+				
+          					Weitere Informationen zu unserem Produktprogramm und aktuelle Serviceangebote finden Sie unter					<a href="http://www.tecalor.de" target="_blank" class="extern">www.tecalor.de</a>
+				</p>
+			</div>
+					</div>
+	  
+    		<div class="bordered span-1"></div>
+		<div class="span-6 prepend-top">
+			<div class="span-2">
+			  <img src="./pics/footer_tel.png" />
+			</div>
+			<div class="span-4 last">
+				<p>
+					Unsere Service-Hotline erreichen Sie unter<br /><span class="big">05531 702-111</span>
+				</p>
+			</div>
+	  </div>
+    
+	</div>
+  <div class="links span-23 prepend-top append-1 last footer_middle">
+    <div class="span-17">
+        		<a class="intern" href="?forcepage=dsgvo" onclick="return checkChanges(this);">Datenschutz</a>
+				
+		<a href="http://www.tecalor.de/de/impressum.html">Impressum</a>
+      &nbsp;
+      <p style="margin-top:8px" class="right" id="versionsNummer">1.6.06.0000</p>
+    </div>
+  	<div class="copyright span-6 last curdef">
+  		&copy; TECALOR 2026  	</div>
+  </div>
+</div>
+</body>
+</html>

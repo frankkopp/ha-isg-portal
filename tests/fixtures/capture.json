@@ -1,0 +1,29 @@
+{
+  "captured": "2026-12-08T13:51:39+0100",
+  "isg": "12.6.6.0",
+  "controller": "THZ 403 SOL, SW 439",
+  "pages": [
+    "login",
+    "page_1_0",
+    "page_1_1",
+    "page_2_0",
+    "page_2_1",
+    "page_4_0",
+    "page_4_0_2",
+    "page_4_0_4",
+    "page_4_0_5",
+    "page_4_1",
+    "page_4_1_1",
+    "page_4_2",
+    "page_4_2_1",
+    "page_4_2_2",
+    "page_4_2_3",
+    "page_4_2_4",
+    "page_4_2_5",
+    "page_4_3",
+    "page_4_3_1",
+    "page_4_4",
+    "page_4_6",
+    "page_5_0"
+  ]
+}
