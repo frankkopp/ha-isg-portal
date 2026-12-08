@@ -5,8 +5,8 @@ rules:
     comment: The integration provides no actions.
   appropriate-polling: done
   brands:
-    status: todo
-    comment: Custom integration; brand images not submitted yet.
+    status: done
+    comment: Local brand images in brand/ (Home Assistant 2026.3+).
   common-modules: done
   config-flow-test-coverage: done
   config-flow: done
@@ -16,6 +16,12 @@ rules:
   docs-actions:
     status: exempt
     comment: The integration provides no actions.
+  docs-conditions:
+    status: exempt
+    comment: The integration provides no conditions.
+  docs-triggers:
+    status: exempt
+    comment: The integration provides no triggers.
   docs-high-level-description: done
   docs-installation-instructions: done
   docs-removal-instructions: done
@@ -29,7 +35,7 @@ rules:
   test-before-setup: done
   unique-config-entry: done
 
-  # Silver (partly)
+  # Silver
   action-exceptions:
     status: exempt
     comment: The integration provides no actions.
@@ -41,7 +47,9 @@ rules:
   log-when-unavailable: done
   parallel-updates: done
   reauthentication-flow: done
-  test-coverage: todo
+  test-coverage:
+    status: done
+    comment: 98 % line coverage (pytest-cov, 114 tests).
 
   # Gold (partly)
   devices: done
