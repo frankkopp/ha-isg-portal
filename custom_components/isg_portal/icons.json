@@ -1,0 +1,32 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "ventilation_hx_defrost": { "default": "mdi:snowflake-off", "state": { "on": "mdi:snowflake-melt" } },
+      "status_switching_program": { "default": "mdi:calendar-clock" },
+      "status_compressor": { "default": "mdi:heat-pump" },
+      "status_heating": { "default": "mdi:radiator" },
+      "status_hk_pump": { "default": "mdi:pump" },
+      "dhw_buffer_mode": { "default": "mdi:water-boiler" },
+      "dhw_eco": { "default": "mdi:leaf" },
+      "passive_cooling_exhaust": { "default": "mdi:snowflake-variant" },
+      "solar_enabled": { "default": "mdi:solar-power-variant" },
+      "collector_protection": { "default": "mdi:shield-sun" },
+      "sg_ready_enabled": { "default": "mdi:transmission-tower" }
+    },
+    "sensor": {
+      "system_status": { "default": "mdi:information-outline" },
+      "operating_status": { "default": "mdi:list-status" },
+      "heating_stage": { "default": "mdi:stairs" },
+      "energy_management": { "default": "mdi:transmission-tower" },
+      "exhaust_fan_speed": { "default": "mdi:fan" },
+      "exhaust_air_target": { "default": "mdi:fan-chevron-up" },
+      "controller_software": { "default": "mdi:chip" },
+      "isg_version": { "default": "mdi:router-network" },
+      "integral_heating": { "default": "mdi:sigma" },
+      "stove_mode": { "default": "mdi:fireplace" },
+      "passive_cooling": { "default": "mdi:snowflake-variant" },
+      "sg_ready_input": { "default": "mdi:transmission-tower" },
+      "heating_buffer": { "default": "mdi:storage-tank" }
+    }
+  }
+}

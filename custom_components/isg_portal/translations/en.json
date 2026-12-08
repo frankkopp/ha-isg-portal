@@ -1,0 +1,399 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ISG web portal",
+        "description": "Read-only access to the web portal (Servicewelt) of a Tecalor or Stiebel Eltron ISG web.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or host name of the ISG, e.g. 192.168.1.77",
+          "username": "User name of the portal login",
+          "password": "Password of the portal login"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again",
+        "description": "The ISG at {host} rejected the login. Enter the current credentials.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the ISG web portal",
+      "invalid_auth": "Invalid username or password",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This ISG is already configured",
+      "reauth_successful": "Re-authentication was successful",
+      "reconfigure_successful": "Reconfiguration was successful",
+      "wrong_device": "This is a different ISG (other MAC address)"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling intervals",
+        "data": {
+          "live_interval": "Live values (seconds)",
+          "settings_interval": "Settings (seconds)"
+        },
+        "data_description": {
+          "live_interval": "Status, process values and energy, 30 to 900 s",
+          "settings_interval": "Versions and settings pages, 600 to 86400 s"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ventilation_hx_defrost": {
+        "name": "Ventilation heat exchanger defrost"
+      },
+      "status_switching_program": {
+        "name": "Switching program active"
+      },
+      "status_compressor": {
+        "name": "Compressor"
+      },
+      "status_heating": {
+        "name": "Heating"
+      },
+      "status_hk_pump": {
+        "name": "Heating circuit pump"
+      },
+      "can_status": {
+        "name": "CAN status"
+      },
+      "dhw_buffer_mode": {
+        "name": "Hot water buffer mode"
+      },
+      "dhw_eco": {
+        "name": "Hot water ECO"
+      },
+      "passive_cooling_exhaust": {
+        "name": "Passive cooling exhaust air"
+      },
+      "solar_enabled": {
+        "name": "Solar enabled"
+      },
+      "collector_protection": {
+        "name": "Collector protection"
+      },
+      "sg_ready_enabled": {
+        "name": "SG Ready enabled"
+      }
+    },
+    "sensor": {
+      "bivalence_heating": {
+        "name": "Bivalence point heating"
+      },
+      "can_interval": {
+        "name": "CAN interval"
+      },
+      "collector_limit_temp": {
+        "name": "Collector limit temperature"
+      },
+      "collector_lock_temp": {
+        "name": "Collector lock temperature"
+      },
+      "collector_protection_temp": {
+        "name": "Collector protection temperature"
+      },
+      "condenser_temperature": {
+        "name": "Condenser temperature"
+      },
+      "consumed_dhw_today": {
+        "name": "Electricity hot water today"
+      },
+      "consumed_dhw_total": {
+        "name": "Electricity hot water total"
+      },
+      "consumed_heating_today": {
+        "name": "Electricity heating today"
+      },
+      "consumed_heating_total": {
+        "name": "Electricity heating total"
+      },
+      "controller_software": {
+        "name": "Controller software"
+      },
+      "curve_low_end_hk1": {
+        "name": "Heating curve low end HC1"
+      },
+      "curve_rise_hk1": {
+        "name": "Heating curve rise HC1"
+      },
+      "dhw_backup_release_temp": {
+        "name": "Backup heater release temperature hot water"
+      },
+      "dhw_backup_stage": {
+        "name": "Backup heater stage hot water"
+      },
+      "dhw_hysteresis": {
+        "name": "Hot water hysteresis"
+      },
+      "dhw_max_duration": {
+        "name": "Max. hot water heating duration"
+      },
+      "dhw_max_flow_temp": {
+        "name": "Max. flow temperature hot water"
+      },
+      "dhw_setpoint_day": {
+        "name": "Hot water setpoint day"
+      },
+      "dhw_setpoint_manual": {
+        "name": "Hot water setpoint manual"
+      },
+      "dhw_setpoint_night": {
+        "name": "Hot water setpoint night"
+      },
+      "dhw_setpoint_standby": {
+        "name": "Hot water setpoint standby"
+      },
+      "dhw_time_lock_backup": {
+        "name": "Time lock backup heater hot water"
+      },
+      "energy_management": {
+        "name": "Energy management"
+      },
+      "evaporator_temperature": {
+        "name": "Evaporator temperature"
+      },
+      "exhaust_air_target": {
+        "name": "Exhaust air target"
+      },
+      "exhaust_fan_speed": {
+        "name": "Exhaust air fan speed"
+      },
+      "extract_air_stage_1": {
+        "name": "Extract air flow stage 1"
+      },
+      "extract_air_stage_2": {
+        "name": "Extract air flow stage 2"
+      },
+      "extract_air_stage_3": {
+        "name": "Extract air flow stage 3"
+      },
+      "fan_stage_day": {
+        "name": "Fan stage day"
+      },
+      "fan_stage_manual": {
+        "name": "Fan stage manual"
+      },
+      "fan_stage_night": {
+        "name": "Fan stage night"
+      },
+      "fan_stage_party": {
+        "name": "Fan stage party"
+      },
+      "fan_stage_standby": {
+        "name": "Fan stage standby"
+      },
+      "flow_share_hk1": {
+        "name": "Flow share HC1"
+      },
+      "heat_dhw_today": {
+        "name": "Heat hot water today"
+      },
+      "heat_dhw_total": {
+        "name": "Heat hot water total"
+      },
+      "heat_heating_today": {
+        "name": "Heat heating today"
+      },
+      "heat_heating_total": {
+        "name": "Heat heating total"
+      },
+      "heat_recovery_today": {
+        "name": "Heat recovery today"
+      },
+      "heat_recovery_total": {
+        "name": "Heat recovery total"
+      },
+      "heating_buffer": {
+        "name": "Heating buffer",
+        "state": {
+          "none": "No buffer",
+          "with_mixer": "Buffer with mixer",
+          "without_mixer": "Buffer without mixer"
+        }
+      },
+      "heating_stage": {
+        "name": "Heating stage"
+      },
+      "hk_setpoint_manual": {
+        "name": "Heating circuit setpoint manual"
+      },
+      "hk_setpoint_max": {
+        "name": "Heating circuit setpoint max."
+      },
+      "hk_setpoint_min": {
+        "name": "Heating circuit setpoint min."
+      },
+      "hot_gas_temperature": {
+        "name": "Hot gas temperature"
+      },
+      "hx_defrost_filter_speed": {
+        "name": "Heat exchanger defrost filter speed"
+      },
+      "hx_defrost_max_duration": {
+        "name": "Heat exchanger max. defrost duration"
+      },
+      "hx_defrost_start_threshold": {
+        "name": "Heat exchanger defrost start threshold"
+      },
+      "hysteresis_1": {
+        "name": "Hysteresis 1"
+      },
+      "hysteresis_2": {
+        "name": "Hysteresis 2"
+      },
+      "hysteresis_3": {
+        "name": "Hysteresis 3"
+      },
+      "hysteresis_4": {
+        "name": "Hysteresis 4"
+      },
+      "hysteresis_5": {
+        "name": "Hysteresis 5"
+      },
+      "hysteresis_asymmetry": {
+        "name": "Hysteresis asymmetry"
+      },
+      "hysteresis_summer_winter": {
+        "name": "Hysteresis summer/winter"
+      },
+      "integral_heating": {
+        "name": "Integral part heating"
+      },
+      "isg_version": {
+        "name": "ISG version"
+      },
+      "legionella_interval": {
+        "name": "Anti-legionella interval"
+      },
+      "legionella_temperature": {
+        "name": "Anti-legionella temperature"
+      },
+      "masking_time": {
+        "name": "Masking time temperature measurement"
+      },
+      "max_flow_temp_heating": {
+        "name": "Max. flow temperature heating"
+      },
+      "max_stages_heating": {
+        "name": "Max. stages heating"
+      },
+      "operating_status": {
+        "name": "Operating status"
+      },
+      "outdoor_temp_correction": {
+        "name": "Outdoor temperature correction"
+      },
+      "outdoor_temp_damping": {
+        "name": "Outdoor temperature damping"
+      },
+      "passive_cooling": {
+        "name": "Passive cooling",
+        "state": {
+          "off": "Off",
+          "extract": "Extract air",
+          "supply": "Supply air"
+        }
+      },
+      "room_influence_hk1": {
+        "name": "Room influence HC1"
+      },
+      "room_temp_day_hk1": {
+        "name": "Room temperature day HC1"
+      },
+      "room_temp_night_hk1": {
+        "name": "Room temperature night HC1"
+      },
+      "room_temp_standby_hk1": {
+        "name": "Room temperature standby HC1"
+      },
+      "sg_ready_input": {
+        "name": "SG Ready input",
+        "state": {
+          "off": "Off",
+          "modbus": "Modbus",
+          "isg_plus": "ISG plus"
+        }
+      },
+      "solar_dhw_compressor_delay": {
+        "name": "Solar compressor delay hot water"
+      },
+      "solar_dhw_temp": {
+        "name": "Solar hot water temperature"
+      },
+      "solar_hysteresis": {
+        "name": "Solar hysteresis"
+      },
+      "solar_temp_difference": {
+        "name": "Solar temperature difference"
+      },
+      "stove_mode": {
+        "name": "Stove / fireplace",
+        "state": {
+          "off": "Off",
+          "nc_off": "NC contact / off",
+          "no_off": "NO contact / off",
+          "nc_monitoring": "NC contact / monitoring",
+          "no_monitoring": "NO contact / monitoring"
+        }
+      },
+      "summer_mode": {
+        "name": "Summer mode"
+      },
+      "supply_air_stage_1": {
+        "name": "Supply air flow stage 1"
+      },
+      "supply_air_stage_2": {
+        "name": "Supply air flow stage 2"
+      },
+      "supply_air_stage_3": {
+        "name": "Supply air flow stage 3"
+      },
+      "system_status": {
+        "name": "System status"
+      },
+      "time_lock_backup_heating": {
+        "name": "Time lock backup heater heating"
+      },
+      "upper_dhw_setpoint": {
+        "name": "Upper hot water setpoint"
+      },
+      "upper_room_buffer_temp_hk1": {
+        "name": "Upper room/buffer temperature HC1"
+      },
+      "ventilation_time_unscheduled_0": {
+        "name": "Unscheduled ventilation time 0"
+      },
+      "ventilation_time_unscheduled_1": {
+        "name": "Unscheduled ventilation time 1"
+      },
+      "ventilation_time_unscheduled_2": {
+        "name": "Unscheduled ventilation time 2"
+      },
+      "ventilation_time_unscheduled_3": {
+        "name": "Unscheduled ventilation time 3"
+      }
+    }
+  }
+}

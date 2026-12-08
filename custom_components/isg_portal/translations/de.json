@@ -1,0 +1,399 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ISG-Webportal",
+        "description": "Nur lesender Zugriff auf das Webportal (Servicewelt) eines Tecalor- oder Stiebel-Eltron-ISG web.",
+        "data": {
+          "host": "Host",
+          "username": "Benutzername",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname des ISG, z. B. 192.168.1.77",
+          "username": "Benutzername der Portal-Anmeldung",
+          "password": "Passwort der Portal-Anmeldung"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Das ISG unter {host} hat die Anmeldung abgelehnt. Bitte die aktuellen Zugangsdaten eingeben.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "data": {
+          "host": "Host",
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum ISG-Webportal fehlgeschlagen",
+      "invalid_auth": "Benutzername oder Passwort falsch",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Dieses ISG ist bereits eingerichtet",
+      "reauth_successful": "Erneute Anmeldung erfolgreich",
+      "reconfigure_successful": "Neukonfiguration erfolgreich",
+      "wrong_device": "Das ist ein anderes ISG (andere MAC-Adresse)"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abfrageintervalle",
+        "data": {
+          "live_interval": "Live-Werte (Sekunden)",
+          "settings_interval": "Einstellungen (Sekunden)"
+        },
+        "data_description": {
+          "live_interval": "Status, Prozesswerte und Energie, 30 bis 900 s",
+          "settings_interval": "Versionen und Einstellungsseiten, 600 bis 86400 s"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ventilation_hx_defrost": {
+        "name": "Abtauen LL-WT"
+      },
+      "status_switching_program": {
+        "name": "Schaltprogramm aktiv"
+      },
+      "status_compressor": {
+        "name": "Verdichter"
+      },
+      "status_heating": {
+        "name": "Heizen"
+      },
+      "status_hk_pump": {
+        "name": "Heizkreispumpe"
+      },
+      "can_status": {
+        "name": "CAN-Status"
+      },
+      "dhw_buffer_mode": {
+        "name": "WW-Pufferbetrieb"
+      },
+      "dhw_eco": {
+        "name": "WW-ECO"
+      },
+      "passive_cooling_exhaust": {
+        "name": "Passivkühlung Fortluft"
+      },
+      "solar_enabled": {
+        "name": "Freigabe Solar"
+      },
+      "collector_protection": {
+        "name": "Kollektorschutz"
+      },
+      "sg_ready_enabled": {
+        "name": "SG-Ready aktiviert"
+      }
+    },
+    "sensor": {
+      "bivalence_heating": {
+        "name": "Bivalenz Heizen"
+      },
+      "can_interval": {
+        "name": "CAN-Intervall"
+      },
+      "collector_limit_temp": {
+        "name": "Kollektorgrenztemp."
+      },
+      "collector_lock_temp": {
+        "name": "Kollektorsperrtemp."
+      },
+      "collector_protection_temp": {
+        "name": "Kollektorschutztemp."
+      },
+      "condenser_temperature": {
+        "name": "Verflüssigertemperatur"
+      },
+      "consumed_dhw_today": {
+        "name": "Strom Warmwasser heute"
+      },
+      "consumed_dhw_total": {
+        "name": "Strom Warmwasser gesamt"
+      },
+      "consumed_heating_today": {
+        "name": "Strom Heizen heute"
+      },
+      "consumed_heating_total": {
+        "name": "Strom Heizen gesamt"
+      },
+      "controller_software": {
+        "name": "Softwarestand Regler"
+      },
+      "curve_low_end_hk1": {
+        "name": "Fußpunkt HK1"
+      },
+      "curve_rise_hk1": {
+        "name": "Steigung HK1"
+      },
+      "dhw_backup_release_temp": {
+        "name": "Temp. Freigabe NE WW"
+      },
+      "dhw_backup_stage": {
+        "name": "NE-Stufe WW"
+      },
+      "dhw_hysteresis": {
+        "name": "WW-Hysterese"
+      },
+      "dhw_max_duration": {
+        "name": "Max. Dauer WW-Erzeugung"
+      },
+      "dhw_max_flow_temp": {
+        "name": "Max. Vorlauftemp. WW"
+      },
+      "dhw_setpoint_day": {
+        "name": "WW-Soll Tag"
+      },
+      "dhw_setpoint_manual": {
+        "name": "WW-Soll Hand"
+      },
+      "dhw_setpoint_night": {
+        "name": "WW-Soll Nacht"
+      },
+      "dhw_setpoint_standby": {
+        "name": "WW-Soll Bereitschaft"
+      },
+      "dhw_time_lock_backup": {
+        "name": "Zeitsperre NE WW"
+      },
+      "energy_management": {
+        "name": "Energiemanagement"
+      },
+      "evaporator_temperature": {
+        "name": "Verdampfertemperatur"
+      },
+      "exhaust_air_target": {
+        "name": "Fortluft Soll"
+      },
+      "exhaust_fan_speed": {
+        "name": "Fortluft Lüfterdrehzahl"
+      },
+      "extract_air_stage_1": {
+        "name": "Volumenstrom Abluft Stufe 1"
+      },
+      "extract_air_stage_2": {
+        "name": "Volumenstrom Abluft Stufe 2"
+      },
+      "extract_air_stage_3": {
+        "name": "Volumenstrom Abluft Stufe 3"
+      },
+      "fan_stage_day": {
+        "name": "Lüfterstufe Tag"
+      },
+      "fan_stage_manual": {
+        "name": "Lüfterstufe Hand"
+      },
+      "fan_stage_night": {
+        "name": "Lüfterstufe Nacht"
+      },
+      "fan_stage_party": {
+        "name": "Lüfterstufe Party"
+      },
+      "fan_stage_standby": {
+        "name": "Lüfterstufe Bereitschaft"
+      },
+      "flow_share_hk1": {
+        "name": "Anteil Vorlauf HK1"
+      },
+      "heat_dhw_today": {
+        "name": "Wärme Warmwasser heute"
+      },
+      "heat_dhw_total": {
+        "name": "Wärme Warmwasser gesamt"
+      },
+      "heat_heating_today": {
+        "name": "Wärme Heizen heute"
+      },
+      "heat_heating_total": {
+        "name": "Wärme Heizen gesamt"
+      },
+      "heat_recovery_today": {
+        "name": "Wärme WRG heute"
+      },
+      "heat_recovery_total": {
+        "name": "Wärme WRG gesamt"
+      },
+      "heating_buffer": {
+        "name": "Heizungspuffer",
+        "state": {
+          "none": "Kein Puffer",
+          "with_mixer": "Puffer mit Mischer",
+          "without_mixer": "Puffer ohne Mischer"
+        }
+      },
+      "heating_stage": {
+        "name": "Heizstufe"
+      },
+      "hk_setpoint_manual": {
+        "name": "Heizkreissoll Hand"
+      },
+      "hk_setpoint_max": {
+        "name": "HK-Soll max."
+      },
+      "hk_setpoint_min": {
+        "name": "HK-Soll min."
+      },
+      "hot_gas_temperature": {
+        "name": "Heißgastemperatur"
+      },
+      "hx_defrost_filter_speed": {
+        "name": "LL-WT Drehzahl Filter"
+      },
+      "hx_defrost_max_duration": {
+        "name": "LL-WT max. Abtaudauer"
+      },
+      "hx_defrost_start_threshold": {
+        "name": "LL-WT Abtaubeginnschwelle"
+      },
+      "hysteresis_1": {
+        "name": "Hysterese 1"
+      },
+      "hysteresis_2": {
+        "name": "Hysterese 2"
+      },
+      "hysteresis_3": {
+        "name": "Hysterese 3"
+      },
+      "hysteresis_4": {
+        "name": "Hysterese 4"
+      },
+      "hysteresis_5": {
+        "name": "Hysterese 5"
+      },
+      "hysteresis_asymmetry": {
+        "name": "Asymmetrie Hysterese"
+      },
+      "hysteresis_summer_winter": {
+        "name": "Hysterese Sommer/Winter"
+      },
+      "integral_heating": {
+        "name": "Integralanteil Heizen"
+      },
+      "isg_version": {
+        "name": "ISG-Version"
+      },
+      "legionella_interval": {
+        "name": "Antilegionellen-Intervall"
+      },
+      "legionella_temperature": {
+        "name": "Antilegionellen-Temperatur"
+      },
+      "masking_time": {
+        "name": "Maskierzeit Temp.-Messung"
+      },
+      "max_flow_temp_heating": {
+        "name": "Max. Vorlauftemp. Heizen"
+      },
+      "max_stages_heating": {
+        "name": "Max. Stufen Heizung"
+      },
+      "operating_status": {
+        "name": "Betriebsstatus"
+      },
+      "outdoor_temp_correction": {
+        "name": "Korrektur AT"
+      },
+      "outdoor_temp_damping": {
+        "name": "Dämpfung Außentemp."
+      },
+      "passive_cooling": {
+        "name": "Passivkühlung",
+        "state": {
+          "off": "Aus",
+          "extract": "Ablüften",
+          "supply": "Zulüften"
+        }
+      },
+      "room_influence_hk1": {
+        "name": "Raumeinfluss HK1"
+      },
+      "room_temp_day_hk1": {
+        "name": "Raumtemp. Tag HK1"
+      },
+      "room_temp_night_hk1": {
+        "name": "Raumtemp. Nacht HK1"
+      },
+      "room_temp_standby_hk1": {
+        "name": "Raumtemp. Bereitschaft HK1"
+      },
+      "sg_ready_input": {
+        "name": "SG-Ready Eingang",
+        "state": {
+          "off": "Aus",
+          "modbus": "Modbus",
+          "isg_plus": "ISG plus"
+        }
+      },
+      "solar_dhw_compressor_delay": {
+        "name": "Solar Verz. Verdichter WW"
+      },
+      "solar_dhw_temp": {
+        "name": "WW-Temp. Solar"
+      },
+      "solar_hysteresis": {
+        "name": "Hysterese Solar"
+      },
+      "solar_temp_difference": {
+        "name": "Solar Temp.-Differenz"
+      },
+      "stove_mode": {
+        "name": "Ofen/Kamin",
+        "state": {
+          "off": "Aus",
+          "nc_off": "Schließer / Aus",
+          "no_off": "Öffner / Aus",
+          "nc_monitoring": "Schließer / Überwachung",
+          "no_monitoring": "Öffner / Überwachung"
+        }
+      },
+      "summer_mode": {
+        "name": "Sommerbetrieb"
+      },
+      "supply_air_stage_1": {
+        "name": "Volumenstrom Zuluft Stufe 1"
+      },
+      "supply_air_stage_2": {
+        "name": "Volumenstrom Zuluft Stufe 2"
+      },
+      "supply_air_stage_3": {
+        "name": "Volumenstrom Zuluft Stufe 3"
+      },
+      "system_status": {
+        "name": "Anlagenstatus"
+      },
+      "time_lock_backup_heating": {
+        "name": "Zeitsperre NE Heizen"
+      },
+      "upper_dhw_setpoint": {
+        "name": "Obere WW-Solltemp."
+      },
+      "upper_room_buffer_temp_hk1": {
+        "name": "Obere Raum-/Puffertemp. HK1"
+      },
+      "ventilation_time_unscheduled_0": {
+        "name": "Lüftungszeit außerpl. 0"
+      },
+      "ventilation_time_unscheduled_1": {
+        "name": "Lüftungszeit außerpl. 1"
+      },
+      "ventilation_time_unscheduled_2": {
+        "name": "Lüftungszeit außerpl. 2"
+      },
+      "ventilation_time_unscheduled_3": {
+        "name": "Lüftungszeit außerpl. 3"
+      }
+    }
+  }
+}
