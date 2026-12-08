@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Original icon: heat pump housing (grey) with fan (green) and a read-only data panel -->
+  <rect x="20" y="40" width="216" height="176" rx="22" fill="#8C8C8C"/>
+  <rect x="32" y="52" width="192" height="152" rx="14" fill="#F2F2F2"/>
+  <!-- fan -->
+  <circle cx="96" cy="128" r="52" fill="#7AB929"/>
+  <circle cx="96" cy="128" r="44" fill="#F2F2F2"/>
+  <g fill="#7AB929">
+    <path d="M96 128 C 90 104, 98 88, 116 90 C 118 106, 110 120, 96 128 Z"/>
+    <path d="M96 128 C 90 104, 98 88, 116 90 C 118 106, 110 120, 96 128 Z" transform="rotate(120 96 128)"/>
+    <path d="M96 128 C 90 104, 98 88, 116 90 C 118 106, 110 120, 96 128 Z" transform="rotate(240 96 128)"/>
+  </g>
+  <circle cx="96" cy="128" r="8" fill="#8C8C8C"/>
+  <!-- data panel -->
+  <rect x="166" y="84" width="40" height="10" rx="5" fill="#8C8C8C"/>
+  <rect x="166" y="108" width="28" height="10" rx="5" fill="#7AB929"/>
+  <rect x="166" y="132" width="40" height="10" rx="5" fill="#8C8C8C"/>
+  <rect x="166" y="156" width="20" height="10" rx="5" fill="#8C8C8C"/>
+</svg>
