@@ -1,13 +1,14 @@
 {
   "domain": "isg_portal",
   "name": "ISG Portal",
-  "codeowners": ["@frankkopp"],
+  "codeowners": [
+    "@frankkopp"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/frankkopp/ha-isg-portal",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/frankkopp/ha-isg-portal/issues",
   "requirements": [],
   "version": "0.1.0"
 }

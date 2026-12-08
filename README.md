@@ -1,5 +1,14 @@
 # ISG Portal
 
+> **Private project – no support.** This is a personal integration written for one specific
+> installation (Tecalor THZ 403 SOL). It is published as is, under the MIT license, for anyone who
+> wants to read or reuse the code. There is no support of any kind: no help with installation or
+> configuration, no bug fixes on request, no feature requests. Issues and pull requests are
+> disabled. Use it at your own risk.
+>
+> This project is not affiliated with, endorsed by or connected to Tecalor or Stiebel Eltron.
+> Product names are used only to describe compatibility.
+
 Read-only Home Assistant custom integration for the web portal ("Servicewelt") of the
 Tecalor / Stiebel Eltron Internet Service Gateway (ISG web).
 
@@ -25,9 +34,10 @@ it only sends GET requests; it never submits a settings form (this is covered by
 
 ## Installation
 
-The Marketplace (HACS) can only install from public GitHub repositories. While this repository
-is private, copy `custom_components/isg_portal` into the `custom_components` folder of your
-Home Assistant configuration and restart Home Assistant.
+Either add `https://github.com/frankkopp/ha-isg-portal` as a custom repository (type
+Integration) in the Marketplace and install *ISG Portal*, or copy `custom_components/isg_portal`
+into the `custom_components` folder of your Home Assistant configuration. Restart Home Assistant
+afterwards.
 
 ## Configuration
 
@@ -92,3 +102,7 @@ python3 scripts/gen_translations.py   # after changing entity names
 ```
 
 Test fixtures in `tests/fixtures` are pages captured from a real ISG (see the README there).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
