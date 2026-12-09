@@ -52,13 +52,12 @@ async def test_setup_creates_entities(
     assert state("binary_sensor.isg_portal_ventilation_hx_defrost") == "off"
     assert state("binary_sensor.isg_portal_status_switching_program") == "on"
     assert state("binary_sensor.isg_portal_status_compressor") == "off"
-    # energy: day registers and exact totals
-    assert state("sensor.isg_portal_heat_heating_today") == "23.787"
+    # energy: exact totals only (no day sensors)
+    assert hass.states.get("sensor.isg_portal_heat_heating_today") is None
     assert state("sensor.isg_portal_consumed_heating_total") == "19006.800"
     assert state("sensor.isg_portal_heat_dhw_total") == "22001.064"
     total = hass.states.get("sensor.isg_portal_heat_heating_total")
     assert total.attributes["state_class"] == "total_increasing"
-    assert "state_class" not in hass.states.get("sensor.isg_portal_heat_heating_today").attributes
     # versions and settings
     assert state("sensor.isg_portal_controller_software") == "439"
     assert state("sensor.isg_portal_isg_version") == "12.6.6.0"

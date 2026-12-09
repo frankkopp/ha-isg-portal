@@ -18,8 +18,8 @@ alongside the Modbus integration [`pail23/stiebel_eltron_isg`](https://github.co
 - system status from *Diagnose → Status*, e.g. **defrost of the ventilation heat exchanger
   (ABTAUEN LL-WT)**, and the operating status as a cross-check
 - evaporator and condenser temperature, exhaust air fan speed and target
-- heat and electricity of today with Wh resolution, and **Wh-resolution totals** for the
-  energy dashboard
+- **Wh-resolution totals** of heat and electricity for the energy dashboard (the Modbus
+  counters have whole kWh only)
 - heating stage, energy management status, controller and ISG versions, CAN status
 - the basic settings (heating curve, hystereses, integral part, hot water, ventilation,
   heat exchanger defrost, SG Ready, …) as diagnostic sensors
@@ -74,8 +74,9 @@ The ISG keeps today's energy in a day register (Wh resolution) and the history i
 (whole kWh). At midnight only whole kWh move to the sum; the fractional rest stays in the day
 register. Therefore:
 
-- `*_today` sensors have no state class. A `total`/`total_increasing` statistic would count the
-  rest again after every midnight.
+- There are no `*_today` sensors: after midnight the day register still holds the rest of the
+  previous day (up to 0.999 kWh), so it is not a daily value. For daily, monthly or yearly
+  values create a utility meter helper on the matching `*_total` sensor.
 - `*_total` sensors (sum + day) have Wh resolution and `total_increasing`. They never go down and
   accept a jump of more than 2 kWh only when the next reading confirms it, so a page read between
   the two register updates at midnight cannot corrupt the statistics.

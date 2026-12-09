@@ -106,21 +106,6 @@ def _live_measurement(
     )
 
 
-def _energy_today(key: str, table: str, label: str) -> IsgSensorEntityDescription:
-    # No state_class: the day register keeps a fractional rest at midnight, which a
-    # total/total_increasing statistic would count again. Use the *_total sensors instead.
-    return IsgSensorEntityDescription(
-        key=key,
-        translation_key=key,
-        source=LIVE,
-        page=PAGE_HEAT_PUMP,
-        value_fn=info_number(PAGE_HEAT_PUMP, table, label, None, energy=True),
-        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-        device_class=SensorDeviceClass.ENERGY,
-        suggested_display_precision=3,
-    )
-
-
 def _energy_total(key: str) -> IsgSensorEntityDescription:
     return IsgSensorEntityDescription(
         key=key,
@@ -217,12 +202,9 @@ SENSORS: tuple[IsgSensorEntityDescription, ...] = (
         entity_category=DIAG,
         entity_registry_enabled_default=False,
     ),
-    # ---- live: energy (1,1)
-    _energy_today("heat_heating_today", "WÄRMEMENGE", "WM HEIZEN TAG"),
-    _energy_today("heat_dhw_today", "WÄRMEMENGE", "WM WW TAG"),
-    _energy_today("heat_recovery_today", "WÄRMEMENGE", "WM WRG TAG"),
-    _energy_today("consumed_heating_today", "LEISTUNGSAUFNAHME", "P HEIZUNG TAG"),
-    _energy_today("consumed_dhw_today", "LEISTUNGSAUFNAHME", "P WW TAG"),
+    # ---- live: energy totals (1,1); no day sensors: the ISG day register keeps the
+    # fractional rest of the previous day after midnight. Build daily values with a
+    # utility meter on the *_total sensors.
     _energy_total("heat_heating_total"),
     _energy_total("heat_dhw_total"),
     _energy_total("heat_recovery_total"),

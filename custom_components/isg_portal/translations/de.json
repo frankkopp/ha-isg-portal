@@ -117,14 +117,8 @@
       "condenser_temperature": {
         "name": "Verflüssigertemperatur"
       },
-      "consumed_dhw_today": {
-        "name": "Strom Warmwasser heute"
-      },
       "consumed_dhw_total": {
         "name": "Strom Warmwasser gesamt"
-      },
-      "consumed_heating_today": {
-        "name": "Strom Heizen heute"
       },
       "consumed_heating_total": {
         "name": "Strom Heizen gesamt"
@@ -207,20 +201,11 @@
       "flow_share_hk1": {
         "name": "Anteil Vorlauf HK1"
       },
-      "heat_dhw_today": {
-        "name": "Wärme Warmwasser heute"
-      },
       "heat_dhw_total": {
         "name": "Wärme Warmwasser gesamt"
       },
-      "heat_heating_today": {
-        "name": "Wärme Heizen heute"
-      },
       "heat_heating_total": {
         "name": "Wärme Heizen gesamt"
-      },
-      "heat_recovery_today": {
-        "name": "Wärme WRG heute"
       },
       "heat_recovery_total": {
         "name": "Wärme WRG gesamt"

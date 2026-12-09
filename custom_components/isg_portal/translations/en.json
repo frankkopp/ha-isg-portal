@@ -117,14 +117,8 @@
       "condenser_temperature": {
         "name": "Condenser temperature"
       },
-      "consumed_dhw_today": {
-        "name": "Electricity hot water today"
-      },
       "consumed_dhw_total": {
         "name": "Electricity hot water total"
-      },
-      "consumed_heating_today": {
-        "name": "Electricity heating today"
       },
       "consumed_heating_total": {
         "name": "Electricity heating total"
@@ -207,20 +201,11 @@
       "flow_share_hk1": {
         "name": "Flow share HC1"
       },
-      "heat_dhw_today": {
-        "name": "Heat hot water today"
-      },
       "heat_dhw_total": {
         "name": "Heat hot water total"
       },
-      "heat_heating_today": {
-        "name": "Heat heating today"
-      },
       "heat_heating_total": {
         "name": "Heat heating total"
-      },
-      "heat_recovery_today": {
-        "name": "Heat recovery today"
       },
       "heat_recovery_total": {
         "name": "Heat recovery total"
